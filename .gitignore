@@ -1,0 +1,5 @@
+/vendor/
+/uploads/*
+!/uploads/.gitkeep
+/config/openai.local.php
+.env

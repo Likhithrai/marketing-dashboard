@@ -1,0 +1,695 @@
+/* ============================================================
+   Marketing Campaign Analytics Dashboard
+   Custom Styles — Professional Business Application Theme
+   ============================================================ */
+
+/* ============================================================
+   CSS Variables / Design Tokens
+   ============================================================ */
+:root {
+    /* Brand Colors */
+    --primary: #4361ee;
+    --primary-light: #6c84f5;
+    --primary-dark: #2d47d6;
+    --primary-bg: rgba(67, 97, 238, 0.08);
+
+    /* Accent */
+    --accent-teal: #06d6a0;
+    --accent-orange: #f77f00;
+    --accent-red: #ef476f;
+    --accent-purple: #7b2cbf;
+    --accent-yellow: #ffd166;
+
+    /* Neutrals */
+    --dark: #1a1d29;
+    --gray-900: #212529;
+    --gray-800: #343a40;
+    --gray-700: #495057;
+    --gray-600: #6c757d;
+    --gray-500: #adb5bd;
+    --gray-400: #ced4da;
+    --gray-300: #dee2e6;
+    --gray-200: #e9ecef;
+    --gray-100: #f8f9fa;
+    --white: #ffffff;
+
+    /* Backgrounds */
+    --bg-body: #f0f2f5;
+    --bg-card: #ffffff;
+    --bg-sidebar: #1a1d29;
+    --bg-navbar: #ffffff;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+    /* Sidebar */
+    --sidebar-width: 250px;
+    --sidebar-collapsed-width: 0px;
+
+    /* Navbar */
+    --navbar-height: 60px;
+
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+}
+
+/* ============================================================
+   Base / Reset
+   ============================================================ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--gray-800);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+/* ============================================================
+   Top Navbar
+   ============================================================ */
+.top-navbar {
+    height: var(--navbar-height);
+    background-color: var(--bg-navbar);
+    border-bottom: 1px solid var(--gray-300);
+    box-shadow: var(--shadow-sm);
+    z-index: 1040;
+    padding: 0 1rem;
+}
+
+.top-navbar .navbar-brand {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+}
+
+.top-navbar .navbar-brand i {
+    font-size: 1.3rem;
+}
+
+.sidebar-toggle {
+    color: var(--gray-700);
+    font-size: 1.4rem;
+    padding: 0.25rem;
+    border: none;
+    background: none;
+}
+
+.sidebar-toggle:hover {
+    color: var(--primary);
+}
+
+/* User Avatar */
+.nav-user-btn {
+    color: var(--gray-700);
+    font-size: 0.875rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    border: none;
+    background: none;
+    padding: 0.25rem 0.5rem;
+}
+
+.nav-user-btn:hover {
+    color: var(--primary);
+}
+
+.user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent-purple));
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* ============================================================
+   Sidebar
+   ============================================================ */
+.sidebar {
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    width: var(--sidebar-width);
+    height: calc(100vh - var(--navbar-height));
+    background-color: var(--bg-sidebar);
+    z-index: 1030;
+    transition: transform var(--transition-normal);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidebar-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1rem 0;
+}
+
+.sidebar-nav {
+    flex: 1;
+}
+
+.nav-section-title {
+    color: var(--gray-500);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 1.2rem 1.25rem 0.4rem;
+}
+
+.sidebar .nav-link {
+    color: var(--gray-400);
+    padding: 0.6rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 400;
+    transition: all var(--transition-fast);
+    border-left: 3px solid transparent;
+}
+
+.sidebar .nav-link i {
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar .nav-link:hover {
+    color: var(--white);
+    background-color: rgba(255, 255, 255, 0.06);
+    border-left-color: rgba(255, 255, 255, 0.2);
+}
+
+.sidebar .nav-link.active {
+    color: var(--white);
+    background-color: rgba(67, 97, 238, 0.2);
+    border-left-color: var(--primary);
+    font-weight: 500;
+}
+
+.sidebar-footer {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+    font-size: 0.7rem;
+}
+
+/* Sidebar Overlay (mobile) */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1025;
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+
+/* ============================================================
+   Main Content
+   ============================================================ */
+.main-content {
+    margin-left: var(--sidebar-width);
+    margin-top: var(--navbar-height);
+    min-height: calc(100vh - var(--navbar-height));
+    transition: margin-left var(--transition-normal);
+}
+
+/* ============================================================
+   Cards
+   ============================================================ */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow var(--transition-fast);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.card-header {
+    background: transparent;
+    border-bottom: 1px solid var(--gray-200);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 1rem 1.25rem;
+}
+
+/* ============================================================
+   KPI Cards
+   ============================================================ */
+.kpi-card {
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.kpi-card .kpi-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.kpi-card .kpi-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--gray-600);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+}
+
+.kpi-card .kpi-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    line-height: 1.2;
+}
+
+/* KPI Card Color Variants */
+.kpi-card.kpi-primary { background: var(--bg-card); border-left: 4px solid var(--primary); }
+.kpi-card.kpi-primary .kpi-icon { background: var(--primary-bg); color: var(--primary); }
+
+.kpi-card.kpi-success { background: var(--bg-card); border-left: 4px solid var(--accent-teal); }
+.kpi-card.kpi-success .kpi-icon { background: rgba(6, 214, 160, 0.1); color: var(--accent-teal); }
+
+.kpi-card.kpi-warning { background: var(--bg-card); border-left: 4px solid var(--accent-orange); }
+.kpi-card.kpi-warning .kpi-icon { background: rgba(247, 127, 0, 0.1); color: var(--accent-orange); }
+
+.kpi-card.kpi-danger { background: var(--bg-card); border-left: 4px solid var(--accent-red); }
+.kpi-card.kpi-danger .kpi-icon { background: rgba(239, 71, 111, 0.1); color: var(--accent-red); }
+
+.kpi-card.kpi-purple { background: var(--bg-card); border-left: 4px solid var(--accent-purple); }
+.kpi-card.kpi-purple .kpi-icon { background: rgba(123, 44, 191, 0.1); color: var(--accent-purple); }
+
+.kpi-card.kpi-info { background: var(--bg-card); border-left: 4px solid #3a86a8; }
+.kpi-card.kpi-info .kpi-icon { background: rgba(58, 134, 168, 0.1); color: #3a86a8; }
+
+/* ============================================================
+   Chart Cards
+   ============================================================ */
+.chart-card {
+    padding: 1.25rem;
+}
+
+.chart-card .chart-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin-bottom: 1rem;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    min-height: 300px;
+}
+
+/* ============================================================
+   Tables
+   ============================================================ */
+.table-container {
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.table-container .table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: var(--gray-100);
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--gray-700);
+    border-bottom: 2px solid var(--gray-300);
+    padding: 0.75rem 1rem;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 0.7rem 1rem;
+    vertical-align: middle;
+    font-size: 0.85rem;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.table tbody tr:hover {
+    background-color: rgba(67, 97, 238, 0.03);
+}
+
+/* ============================================================
+   Page Header
+   ============================================================ */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin: 0;
+}
+
+.page-header .breadcrumb {
+    font-size: 0.8rem;
+    margin: 0;
+}
+
+/* ============================================================
+   Filters / Search Bar
+   ============================================================ */
+.filter-bar {
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+}
+
+.filter-bar .form-control,
+.filter-bar .form-select {
+    font-size: 0.85rem;
+    border-radius: var(--radius-sm);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn {
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    padding: 0.45rem 1rem;
+    transition: all var(--transition-fast);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+}
+
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Action buttons in tables */
+.btn-action {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.78rem;
+    border-radius: 4px;
+}
+
+/* ============================================================
+   Badges
+   ============================================================ */
+.badge {
+    font-weight: 500;
+    font-size: 0.72rem;
+    padding: 0.35em 0.6em;
+    border-radius: 4px;
+}
+
+.bg-purple {
+    background-color: var(--accent-purple) !important;
+    color: var(--white) !important;
+}
+
+/* ============================================================
+   Forms
+   ============================================================ */
+.form-label {
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: var(--gray-700);
+}
+
+.form-control,
+.form-select {
+    font-size: 0.875rem;
+    border-radius: var(--radius-sm);
+    border-color: var(--gray-300);
+    padding: 0.5rem 0.75rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+}
+
+/* ============================================================
+   Login Page
+   ============================================================ */
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a1d29 0%, #2d3348 50%, #1a1d29 100%);
+    padding: 1rem;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 2.5rem 2rem;
+}
+
+.login-card .login-logo {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-card .login-logo i {
+    font-size: 2.5rem;
+    color: var(--primary);
+}
+
+.login-card .login-logo h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-top: 0.75rem;
+}
+
+.login-card .login-logo p {
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    margin-top: 0.25rem;
+}
+
+/* ============================================================
+   Pagination
+   ============================================================ */
+.pagination .page-link {
+    font-size: 0.8rem;
+    color: var(--primary);
+    border-radius: var(--radius-sm);
+    margin: 0 2px;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* ============================================================
+   Empty States
+   ============================================================ */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--gray-500);
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--gray-400);
+}
+
+.empty-state h5 {
+    color: var(--gray-600);
+    font-weight: 600;
+}
+
+/* ============================================================
+   AI Insights
+   ============================================================ */
+.ai-response {
+    background: var(--gray-100);
+    border-left: 4px solid var(--primary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.ai-badge {
+    background: linear-gradient(135deg, var(--primary), var(--accent-purple));
+    color: var(--white);
+    font-size: 0.7rem;
+    padding: 0.25em 0.6em;
+    border-radius: 4px;
+}
+
+/* ============================================================
+   Responsive — Mobile
+   ============================================================ */
+@media (max-width: 991.98px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .kpi-card .kpi-value {
+        font-size: 1.3rem;
+    }
+
+    .page-header h1 {
+        font-size: 1.2rem;
+    }
+
+    .chart-container {
+        min-height: 250px;
+    }
+}
+
+/* ============================================================
+   Utilities
+   ============================================================ */
+.fw-semibold {
+    font-weight: 600;
+}
+
+.text-truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+/* Smooth Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gray-400);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gray-500);
+}
+
+/* Print styles */
+@media print {
+    .sidebar,
+    .top-navbar,
+    .sidebar-overlay,
+    .btn,
+    .filter-bar {
+        display: none !important;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        margin-top: 0 !important;
+    }
+}
